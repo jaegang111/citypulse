@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { calculateRecommendation } from "../app/lib/recommendation.ts";
 
-// 기본 테스트 데이터 생성
+
 function createData(
   congestion = "여유",
   precipitation = "0mm",
@@ -24,7 +24,7 @@ const normalQuality = {
   warnings: 0,
 };
 
-// 1. 최적 방문 환경
+
 test("최적 방문 환경 - 100점", () => {
   const result = calculateRecommendation(
     createData(),
@@ -35,7 +35,7 @@ test("최적 방문 환경 - 100점", () => {
   assert.equal(result.grade, "방문 추천");
 });
 
-// 2. 실제 수집 데이터 기반
+
 test("실제 수집 사례 - 70점", () => {
   const result = calculateRecommendation(
     createData("여유", "4.6mm", "21"),
@@ -52,7 +52,7 @@ test("실제 수집 사례 - 70점", () => {
   });
 });
 
-// 3. 최악의 평가 조건
+
 test("혼잡 및 강수, 대기질 악화 - 0점", () => {
   const result = calculateRecommendation(
     createData("붐빔", "10mm", "100"),
@@ -63,7 +63,7 @@ test("혼잡 및 강수, 대기질 악화 - 0점", () => {
   assert.equal(result.grade, "방문 주의");
 });
 
-// 4. 강수 없음 문자열 처리
+
 test("강수 없음 문자열 처리", () => {
   const result = calculateRecommendation(
     createData("여유", "강수없음", "10"),
@@ -73,7 +73,7 @@ test("강수 없음 문자열 처리", () => {
   assert.equal(result.score, 100);
 });
 
-// 5. 강수량 경계값 검증
+
 test("강수량 경계값 검증", () => {
   const cases = [
     ["0mm", 30],
@@ -93,7 +93,7 @@ test("강수량 경계값 검증", () => {
   }
 });
 
-// 6. 초미세먼지 경계값 검증
+
 test("초미세먼지 경계값 검증", () => {
   const cases = [
     ["15", 20],
@@ -114,7 +114,7 @@ test("초미세먼지 경계값 검증", () => {
   }
 });
 
-// 7. 데이터 품질 오류 발생
+
 test("품질 오류 발생 - 추천 보류", () => {
   const result = calculateRecommendation(
     createData(),
@@ -125,7 +125,7 @@ test("품질 오류 발생 - 추천 보류", () => {
   assert.equal(result.grade, "추천 보류");
 });
 
-// 8. 데이터 품질 주의 발생
+
 test("품질 주의 발생 - 경고 메시지", () => {
   const result = calculateRecommendation(
     createData(),
@@ -136,7 +136,7 @@ test("품질 주의 발생 - 경고 메시지", () => {
   assert.ok(result.message.includes("주의"));
 });
 
-// 9. 잘못된 강수량
+
 test("강수량 형식 오류 - 추천 보류", () => {
   const result = calculateRecommendation(
     createData("여유", "잘못된 값", "10"),
@@ -147,7 +147,7 @@ test("강수량 형식 오류 - 추천 보류", () => {
   assert.equal(result.grade, "추천 보류");
 });
 
-// 10. 초미세먼지 결측
+
 test("초미세먼지 결측 - 추천 보류", () => {
   const result = calculateRecommendation(
     createData("여유", "0mm", null),
@@ -158,7 +158,7 @@ test("초미세먼지 결측 - 추천 보류", () => {
   assert.equal(result.grade, "추천 보류");
 });
 
-// 11. 잘못된 혼잡도
+
 test("혼잡도 오류 - 추천 보류", () => {
   const result = calculateRecommendation(
     createData("알수없음", "0mm", "10"),
