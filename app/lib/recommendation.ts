@@ -8,7 +8,7 @@ type QualityResult = {
   warnings: number;
 };
 
-// 강수량 문자열을 숫자로 변환
+
 function parseRain(value: unknown): number | null {
   if (value === null || value === undefined) {
     return null;
@@ -31,12 +31,12 @@ function parseRain(value: unknown): number | null {
   return Number.isFinite(number) ? number : null;
 }
 
-// 방문 적합도 계산
+
 export function calculateRecommendation(
   data: CityData,
   quality: QualityResult
 ) {
-  // 품질 오류 발생 시 추천 보류
+  
   if (quality.failed > 0) {
     return {
       score: null,
@@ -80,17 +80,17 @@ export function calculateRecommendation(
     };
   }
 
-  // 혼잡도 점수
+  
   const congestionScore =
     congestionScores[congestion];
 
-  // 강수량 점수
+  
   const rainScore =
     rain === 0 ? 30 :
     rain <= 1 ? 20 :
     rain < 5 ? 5 : 0;
 
-  // 대기질 점수
+  
   const airScore =
     pm25 <= 15 ? 20 :
     pm25 <= 35 ? 15 :
