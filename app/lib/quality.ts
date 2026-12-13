@@ -7,7 +7,6 @@ type CityData = {
 
 type Status = "pass" | "fail" | "warning";
 
-// 결측값 확인
 function hasValue(value: unknown): boolean {
   return (
     value !== null &&
@@ -16,7 +15,6 @@ function hasValue(value: unknown): boolean {
   );
 }
 
-// 문자열을 숫자로 변환
 function toNumber(value: unknown): number | null {
   if (!hasValue(value)) return null;
 
@@ -31,7 +29,6 @@ function toNumber(value: unknown): number | null {
   return Number.isFinite(number) ? number : null;
 }
 
-// 데이터 갱신 시간 검사 (한국 시간 기준)
 function isFresh(
   value: unknown,
   limitMinutes: number
@@ -53,7 +50,6 @@ function isFresh(
   return minutes >= -5 && minutes <= limitMinutes;
 }
 
-// 검사 결과 생성
 function check(
   id: string,
   name: string,
@@ -66,7 +62,6 @@ function check(
   };
 }
 
-// 데이터 품질검증 엔진
 export function validateCityData(data: CityData) {
   const p = data.population;
   const w = data.weather;
