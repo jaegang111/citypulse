@@ -14,7 +14,6 @@ const congestionRank: Record<string, number> = {
   "붐빔": 3,
 };
 
-// 인구 데이터 숫자 변환
 function parsePopulation(
   value: unknown
 ): number | null {
@@ -36,7 +35,6 @@ function parsePopulation(
     : null;
 }
 
-// 미래 방문 시간 추천
 export function recommendVisitTime(
   forecast: unknown
 ) {
@@ -62,7 +60,7 @@ export function recommendVisitTime(
         item.FCST_PPLTN_MAX
       );
 
-      // 예측 시간 형식 검사
+  
       if (
         typeof time !== "string" ||
         !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(time)
@@ -74,7 +72,7 @@ export function recommendVisitTime(
         time.replace(" ", "T") + ":00+09:00"
       );
 
-      // 현재부터 6시간 이내만 포함
+      
       if (
         !Number.isFinite(timestamp) ||
         timestamp <= now ||
@@ -83,7 +81,7 @@ export function recommendVisitTime(
         continue;
       }
 
-      // 혼잡도 유효성 검사
+      
       if (
         typeof congestion !== "string" ||
         !Object.hasOwn(congestionRank, congestion)
@@ -91,7 +89,7 @@ export function recommendVisitTime(
         continue;
       }
 
-      // 인구 데이터 정합성 검사
+      
       if (
         min === null ||
         max === null ||
@@ -111,12 +109,12 @@ export function recommendVisitTime(
     }
   }
 
-  // 그래프 출력을 위한 시간순 정렬
+  
   items.sort(
     (a, b) => a.timestamp - b.timestamp
   );
 
-  // 추천 우선순위 정렬
+  
   const ranked = [...items].sort((a, b) => {
     const difference =
       congestionRank[a.congestion] -
