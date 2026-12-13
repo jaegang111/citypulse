@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateCityData } from "../app/lib/quality.ts";
 
-// 한국 시간 생성
+
 function koreanTime(minutesAgo = 0) {
   return new Date(
     Date.now() + (540 - minutesAgo) * 60000
@@ -12,7 +12,7 @@ function koreanTime(minutesAgo = 0) {
     .replace("T", " ");
 }
 
-// 정상 테스트 데이터 생성
+
 function createNormalData() {
   return {
     areaName: "광화문·덕수궁",
@@ -39,7 +39,7 @@ function createNormalData() {
   };
 }
 
-// 정상 데이터 테스트
+
 test("정상 데이터 - 전체 규칙 통과", () => {
   const result = validateCityData(createNormalData());
 
@@ -49,7 +49,7 @@ test("정상 데이터 - 전체 규칙 통과", () => {
   assert.equal(result.warnings, 0);
 });
 
-// 오류 및 주의 상황 정의
+
 const cases = [
   ["DQ-01", "결측값", (d) => {
     d.weather.temperature = null;
@@ -92,12 +92,12 @@ const cases = [
   }],
 ];
 
-// 각 규칙별 자동 테스트
+
 for (const [id, name, modify] of cases) {
   test(`${id} - ${name}`, () => {
     const data = createNormalData();
 
-    // 의도적으로 비정상 데이터 생성
+    
     modify(data);
 
     const result = validateCityData(data);
