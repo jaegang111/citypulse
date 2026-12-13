@@ -56,6 +56,8 @@ const weather = Array.isArray(city?.WEATHER_STTS)
   ? city.WEATHER_STTS[0]
   : city?.WEATHER_STTS;
 
+  
+
 const result = {
   areaName: city?.AREA_NM ?? null,
   areaCode: city?.AREA_CD ?? null,
@@ -73,7 +75,11 @@ const result = {
   weather: {
     temperature: weather?.TEMP ?? null,
     humidity: weather?.HUMIDITY ?? null,
-    precipitation: weather?.PRECIPITATION ?? null,
+    precipitation:
+      weather?.PRECIPITATION === "-" &&
+      weather?.PRECPT_TYPE === "없음"
+        ? "0mm"
+        : weather?.PRECIPITATION ?? null,
     pm25: weather?.PM25 ?? null,
     pm10: weather?.PM10 ?? null,
     updatedAt: weather?.WEATHER_TIME ?? null,
